@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>RailViz — Key Incident Indicators</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+    <style>
+    .ki-page {
+        position: relative; z-index: 1;
+        max-width: 1160px; margin: 0 auto;
+        padding: 32px 24px 70px;
+    }
+    .ki-intro {
+        display: flex; align-items: flex-start; justify-content: space-between;
+        gap: 20px; margin-bottom: 36px; padding-bottom: 24px;
+        border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .ki-intro-left { display: flex; align-items: center; gap: 16px; }
+    .ki-intro-lottie { width: 54px; height: 54px; flex-shrink: 0; }
+    .ki-intro-text { display: flex; flex-direction: column; gap: 5px; }
+    .ki-page-title {
+        font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700;
+        letter-spacing: 3px; color: var(--text);
+    }
+    .ki-page-sub { font-size: 0.85rem; color: var(--text-muted); }
+    .ki-status-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .ki-status-pill {
+        display: flex; align-items: center; gap: 7px; padding: 6px 14px;
+        background: var(--bg3); border: 1px solid var(--border); border-radius: 30px;
+        font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700;
+        letter-spacing: 1.2px; color: var(--text-muted);
+    }
+    .ki-live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: livePulse 1.4s ease infinite; }
+    .ki-total-pill {
+        padding: 6px 14px; background: var(--bg3); border: 1px solid var(--border);
+        border-radius: 30px; font-family: var(--font-mono); font-size: 0.62rem;
+        font-weight: 700; letter-spacing: 1.2px; color: var(--text-muted);
+    }
+    .ki-total-num { color: var(--blue); margin-left: 4px; }
+    .ki-sync-time { font-size: 0.72rem; color: var(--text-muted); }
+
+    /* GRID */
+    .ki-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+        gap: 18px;
+    }
+
+    /* CARD */
+    .ki-card {
+        background: var(--bg2); border: 1px solid var(--border);
+        border-radius: 16px; overflow: hidden;
+        display: flex; flex-direction: column;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.4s ease;
+        position: relative;
+    }
+    .ki-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+        border-color: var(--border2) !important;
+    }
+    .ki-card-accent { height: 3px; width: 100%; }
+    .ki-card-head {
+        padding: 20px 22px 14px;
+        display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    }
+    .ki-card-title-wrap { display: flex; flex-direction: column; gap: 4px; }
+    .ki-card-icon { font-size: 1.6rem; line-height: 1; }
+    .ki-card-title { font-size: 1rem; font-weight: 700; color: var(--text); margin-top: 6px; }
+    .ki-card-type {
+        font-family: var(--font-mono); font-size: 0.58rem; font-weight: 700;
+        letter-spacing: 1.5px; color: var(--text-muted);
+    }
+    .ki-live-count { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0; }
+    .ki-count-num {
+        font-family: var(--font-mono); font-size: 1.8rem; font-weight: 700;
+        line-height: 1; transition: color 0.4s;
+    }
+    .ki-count-label { font-family: var(--font-mono); font-size: 0.55rem; font-weight: 700; letter-spacing: 1px; color: var(--text-muted); }
+
+    /* bar */
+    .ki-card-bar-wrap { padding: 0 22px 14px; }
+    .ki-card-bar-track { width: 100%; height: 4px; background: rgba(255,255,255,0.06); border-radius: 10px; overflow: hidden; }
+    .ki-card-bar-fill { height: 100%; width: 0%; border-radius: 10px; transition: width 1s cubic-bezier(0.4,0,0.2,1); }
+
+    /* desc + chips */
+    .ki-card-desc { padding: 0 22px 16px; font-size: 0.82rem; line-height: 1.7; color: var(--text-muted); flex: 1; }
+    .ki-card-keywords { padding: 0 22px 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .ki-chip {
+        font-family: var(--font-mono); font-size: 0.65rem; padding: 4px 10px;
+        border-radius: 20px; border: 1px solid var(--border);
+        background: rgba(255,255,255,0.04); color: var(--text-dim);
+        transition: all 0.2s; cursor: default;
+    }
+    .ki-chip:hover { background: rgba(255,255,255,0.09); color: var(--text); }
+
+    /* footer */
+    .ki-card-footer {
+        padding: 12px 22px 18px; border-top: 1px solid var(--border);
+        display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.02);
+    }
+    .sev-lbl { font-family: var(--font-mono); font-size: 0.58rem; font-weight: 700; letter-spacing: 1px; color: var(--text-muted); flex-shrink: 0; }
+    .sev-pips { display: flex; gap: 4px; }
+    .sev-pip { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.1); }
+    .sev-pip.on { background: currentColor; }
+    .sev-response { font-size: 0.74rem; color: var(--text-muted); margin-left: auto; text-align: right; }
+
+    @keyframes shimmerIn {
+        0%   { opacity: 0.4; }
+        100% { opacity: 1; }
+    }
+    .ki-count-updated { animation: shimmerIn 0.5s ease; }
+
+    @media (max-width: 720px) {
+        .ki-grid { grid-template-columns: 1fr; }
+        .ki-intro { flex-direction: column; }
+    }
+    </style>
+</head>
+
+<body>
+
+<div class="bg-lottie-wrap">
+    <lottie-player src="{{ url_for('static', filename='lottie/background.json') }}"
+        background="transparent" speed="0.6" loop autoplay></lottie-player>
+</div>
+<div class="scanlines"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- TOP BAR -->
+<header class="topbar">
+    <div class="topbar-left">
+        <div class="topbar-brand">
+            Rail<span class="brand-viz">Viz</span>
+            <span class="brand-label">KEY INCIDENT INDICATORS</span>
+        </div>
+    </div>
+
+    <div class="topbar-right">
+        <div class="live-badge"><span class="live-dot"></span>LIVE</div>
+        <div id="clock" class="topbar-clock">--:--:--</div>
+        <a href="/dashboard" class="tb-btn tb-alt">⬡ Dashboard</a>
+        <a href="/" class="nav-home">← HOME</a>
+    </div>
+</header>
+
+<!-- PAGE -->
+<div class="ki-page">
+
+    <div class="ki-intro">
+        <div class="ki-intro-left">
+            <lottie-player src="{{ url_for('static', filename='lottie/accident.json') }}"
+                background="transparent" speed="1" loop autoplay class="ki-intro-lottie"></lottie-player>
+            <div class="ki-intro-text">
+                <div class="ki-page-title">KEY INCIDENT INDICATORS</div>
+                <div class="ki-page-sub">Live classification keywords used by the AI engine · Auto-refreshes every 10s</div>
+            </div>
+        </div>
+        <div class="ki-status-row">
+            <div class="ki-status-pill"><span class="ki-live-dot"></span>LIVE DATA</div>
+            <div class="ki-total-pill">TOTAL INCIDENTS<span class="ki-total-num" id="ki-total">0</span></div>
+            <span class="ki-sync-time" id="ki-sync">Syncing…</span>
+        </div>
+    </div>
+
+    <div class="ki-grid">
+
+        <!-- FALL / STAIRS -->
+        <div class="ki-card" id="card-fall">
+            <div class="ki-card-accent" style="background:linear-gradient(90deg,transparent,#60a5fa,transparent)"></div>
+            <div class="ki-card-head">
+                <div class="ki-card-title-wrap">
+                    <span class="ki-card-icon">🪜</span>
+                    <div class="ki-card-title">Fall / Stairs Accident</div>
+                    <div class="ki-card-type">Physical Fall · Balance Loss</div>
+                </div>
+                <div class="ki-live-count">
+                    <span class="ki-count-num" id="cnt-fall" style="color:#60a5fa">0</span>
+                    <span class="ki-count-label">INCIDENTS</span>
+                </div>
+            </div>
+            <div class="ki-card-bar-wrap">
+                <div class="ki-card-bar-track">
+                    <div class="ki-card-bar-fill" id="fill-fall" style="background:linear-gradient(90deg,rgba(96,165,250,0.4),#60a5fa)"></div>
+                </div>
+            </div>
+            <div class="ki-card-desc">
+                Passengers losing balance or slipping on wet, icy or uneven surfaces — stairs, footbridges, overpasses, underpasses, or open platforms. Often linked to peak hours and adverse weather conditions.
+            </div>
+            <div class="ki-card-keywords">
+                <span class="ki-chip">slip</span><span class="ki-chip">slipped</span><span class="ki-chip">fall</span>
+                <span class="ki-chip">fell</span><span class="ki-chip">fallen</span><span class="ki-chip">stairs</span>
+                <span class="ki-chip">steps</span><span class="ki-chip">staircase</span><span class="ki-chip">footbridge</span>
+                <span class="ki-chip">overbridge</span><span class="ki-chip">underpass</span><span class="ki-chip">wet floor</span>
+                <span class="ki-chip">lost balance</span><span class="ki-chip">imbalance</span><span class="ki-chip">tripped</span>
+            </div>
+            <div class="ki-card-footer">
+                <span class="sev-lbl">SEVERITY</span>
+                <div class="sev-pips" style="color:#60a5fa">
+                    <span class="sev-pip on"></span><span class="sev-pip on"></span><span class="sev-pip on"></span>
+                    <span class="sev-pip"></span><span class="sev-pip"></span>
+                </div>
+                <span class="sev-response">Assist passenger · Clear area</span>
+            </div>
+        </div>
+
+        <!-- ESCALATOR / CROWD -->
+        <div class="ki-card" id="card-esc">
+            <div class="ki-card-accent" style="background:linear-gradient(90deg,transparent,#34d399,transparent)"></div>
+            <div class="ki-card-head">
+                <div class="ki-card-title-wrap">
+                    <span class="ki-card-icon">🚶</span>
+                    <div class="ki-card-title">Escalator / Crowd Accident</div>
+                    <div class="ki-card-type">Crowd Pressure · Mechanical</div>
+                </div>
+                <div class="ki-live-count">
+                    <span class="ki-count-num" id="cnt-esc" style="color:#34d399">0</span>
+                    <span class="ki-count-label">INCIDENTS</span>
+                </div>
+            </div>
+            <div class="ki-card-bar-wrap">
+                <div class="ki-card-bar-track">
+                    <div class="ki-card-bar-fill" id="fill-esc" style="background:linear-gradient(90deg,rgba(52,211,153,0.4),#34d399)"></div>
+                </div>
+            </div>
+            <div class="ki-card-desc">
+                Incidents on escalators or driven by excessive crowd density — stampedes, pushing, and trampling events. Typically surge during peak commute hours, festivals, and high-traffic events at busy stations.
+            </div>
+            <div class="ki-card-keywords">
+                <span class="ki-chip">escalator</span><span class="ki-chip">crowd</span><span class="ki-chip">overcrowded</span>
+                <span class="ki-chip">rush</span><span class="ki-chip">peak hours</span><span class="ki-chip">stampede</span>
+                <span class="ki-chip">pushed</span><span class="ki-chip">trampled</span><span class="ki-chip">congestion</span>
+                <span class="ki-chip">crush</span><span class="ki-chip">surge</span><span class="ki-chip">packed</span>
+            </div>
+            <div class="ki-card-footer">
+                <span class="sev-lbl">SEVERITY</span>
+                <div class="sev-pips" style="color:#34d399">
+                    <span class="sev-pip on"></span><span class="sev-pip on"></span><span class="sev-pip on"></span>
+                    <span class="sev-pip on"></span><span class="sev-pip"></span>
+                </div>
+                <span class="sev-response">Crowd control · Halt escalator</span>
+            </div>
+        </div>
+
+        <!-- ELECTRICAL -->
+        <div class="ki-card" id="card-elec">
+            <div class="ki-card-accent" style="background:linear-gradient(90deg,transparent,#fbbf24,transparent)"></div>
+            <div class="ki-card-head">
+                <div class="ki-card-title-wrap">
+                    <span class="ki-card-icon">⚡</span>
+                    <div class="ki-card-title">Electrical Accident</div>
+                    <div class="ki-card-type">Electrical Hazard · Live Contact</div>
+                </div>
+                <div class="ki-live-count">
+                    <span class="ki-count-num" id="cnt-elec" style="color:#fbbf24">0</span>
+                    <span class="ki-count-label">INCIDENTS</span>
+                </div>
+            </div>
+            <div class="ki-card-bar-wrap">
+                <div class="ki-card-bar-track">
+                    <div class="ki-card-bar-fill" id="fill-elec" style="background:linear-gradient(90deg,rgba(251,191,36,0.4),#fbbf24)"></div>
+                </div>
+            </div>
+            <div class="ki-card-desc">
+                Incidents involving electrical shock or electrocution from contact with overhead traction lines, third rails, live station equipment, or short-circuit faults. Requires immediate power isolation.
+            </div>
+            <div class="ki-card-keywords">
+                <span class="ki-chip">electric</span><span class="ki-chip">electrical</span><span class="ki-chip">shock</span>
+                <span class="ki-chip">electrocution</span><span class="ki-chip">live wire</span><span class="ki-chip">overhead wire</span>
+                <span class="ki-chip">current</span><span class="ki-chip">voltage</span><span class="ki-chip">short circuit</span>
+                <span class="ki-chip">conductor</span><span class="ki-chip">sparks</span>
+            </div>
+            <div class="ki-card-footer">
+                <span class="sev-lbl">SEVERITY</span>
+                <div class="sev-pips" style="color:#fbbf24">
+                    <span class="sev-pip on"></span><span class="sev-pip on"></span><span class="sev-pip on"></span>
+                    <span class="sev-pip on"></span><span class="sev-pip on"></span>
+                </div>
+                <span class="sev-response">Isolate power · Emergency medics</span>
+            </div>
+        </div>
+
+        <!-- TRAIN STRUCK -->
+        <div class="ki-card" id="card-train">
+            <div class="ki-card-accent" style="background:linear-gradient(90deg,transparent,#f87171,transparent)"></div>
+            <div class="ki-card-head">
+                <div class="ki-card-title-wrap">
+                    <span class="ki-card-icon">🚆</span>
+                    <div class="ki-card-title">Train Struck Accident</div>
+                    <div class="ki-card-type">Train Impact · Track Intrusion</div>
+                </div>
+                <div class="ki-live-count">
+                    <span class="ki-count-num" id="cnt-train" style="color:#f87171">0</span>
+                    <span class="ki-count-label">INCIDENTS</span>
+                </div>
+            </div>
+            <div class="ki-card-bar-wrap">
+                <div class="ki-card-bar-track">
+                    <div class="ki-card-bar-fill" id="fill-train" style="background:linear-gradient(90deg,rgba(248,113,113,0.4),#f87171)"></div>
+                </div>
+            </div>
+            <div class="ki-card-desc">
+                Critical incidents where passengers are struck by moving trains, fall or are pushed onto tracks, or are involved in derailments or rolling stock contact. Highest-priority emergency response required.
+            </div>
+            <div class="ki-card-keywords">
+                <span class="ki-chip">train</span><span class="ki-chip">hit</span><span class="ki-chip">struck</span>
+                <span class="ki-chip">collision</span><span class="ki-chip">run over</span><span class="ki-chip">tracks</span>
+                <span class="ki-chip">derail</span><span class="ki-chip">platform edge</span><span class="ki-chip">locomotive</span>
+                <span class="ki-chip">rail</span><span class="ki-chip">rolling stock</span><span class="ki-chip">traction</span>
+            </div>
+            <div class="ki-card-footer">
+                <span class="sev-lbl">SEVERITY</span>
+                <div class="sev-pips" style="color:#f87171">
+                    <span class="sev-pip on"></span><span class="sev-pip on"></span><span class="sev-pip on"></span>
+                    <span class="sev-pip on"></span><span class="sev-pip on"></span>
+                </div>
+                <span class="sev-response">Emergency halt · Full response</span>
+            </div>
+        </div>
+
+        <!-- OTHER -->
+        <div class="ki-card" id="card-other">
+            <div class="ki-card-accent" style="background:linear-gradient(90deg,transparent,#a78bfa,transparent)"></div>
+            <div class="ki-card-head">
+                <div class="ki-card-title-wrap">
+                    <span class="ki-card-icon">📋</span>
+                    <div class="ki-card-title">Other / Unclassified</div>
+                    <div class="ki-card-type">Unclassified · Under Review</div>
+                </div>
+                <div class="ki-live-count">
+                    <span class="ki-count-num" id="cnt-other" style="color:#a78bfa">0</span>
+                    <span class="ki-count-label">INCIDENTS</span>
+                </div>
+            </div>
+            <div class="ki-card-bar-wrap">
+                <div class="ki-card-bar-track">
+                    <div class="ki-card-bar-fill" id="fill-other" style="background:linear-gradient(90deg,rgba(167,139,250,0.4),#a78bfa)"></div>
+                </div>
+            </div>
+            <div class="ki-card-desc">
+                Incidents that do not match any cluster above — medical emergencies, assaults, trespassing, fire, smoke, falling objects, or reports with insufficient detail. Logged for manual review and reclassification.
+            </div>
+            <div class="ki-card-keywords">
+                <span class="ki-chip">medical</span><span class="ki-chip">assault</span><span class="ki-chip">trespass</span>
+                <span class="ki-chip">fire</span><span class="ki-chip">smoke</span><span class="ki-chip">object</span>
+                <span class="ki-chip">unknown</span><span class="ki-chip">unclassified</span><span class="ki-chip">other</span>
+                <span class="ki-chip">unclear</span><span class="ki-chip">suspicious</span>
+            </div>
+            <div class="ki-card-footer">
+                <span class="sev-lbl">SEVERITY</span>
+                <div class="sev-pips" style="color:#a78bfa">
+                    <span class="sev-pip on"></span><span class="sev-pip on"></span>
+                    <span class="sev-pip"></span><span class="sev-pip"></span><span class="sev-pip"></span>
+                </div>
+                <span class="sev-response">Investigate · Log for review</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+/* Cursor */
+const ring = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top  = e.clientY + 'px';
+    ring.style.opacity = '1';
+});
+
+/* Clock */
+function tick() {
+    document.getElementById('clock').innerText =
+        new Date().toLocaleTimeString('en-IN', { timeZone:'Asia/Kolkata', hour12:false });
+}
+setInterval(tick, 1000); tick();
+
+/* Animated counter */
+function animCount(id, target) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const from = parseInt(el.innerText) || 0;
+    if (from === target) return;
+    let i = 0, n = 24;
+    const t = setInterval(() => {
+        i++; el.innerText = Math.round(from + (target - from) * i / n);
+        if (i >= n) {
+            clearInterval(t);
+            el.classList.add('ki-count-updated');
+            setTimeout(() => el.classList.remove('ki-count-updated'), 600);
+        }
+    }, 20);
+}
+
+/* Load live data */
+function loadCounts() {
+    fetch('/dataset-counts')
+        .then(r => r.json())
+        .then(d => {
+            const fs    = (d['Fall / Slip Accident'] ?? 0) + (d['Stairs Accident'] ?? 0);
+            const esc   = d['Escalator / Crowd Accident']    ?? 0;
+            const elec  = d['Electrical Accident']           ?? 0;
+            const train = d['Train Struck Accident']          ?? 0;
+            const other = d['Other / Unclassified Accident'] ?? 0;
+            const total = fs + esc + elec + train + other;
+
+            animCount('cnt-fall',  fs);
+            animCount('cnt-esc',   esc);
+            animCount('cnt-elec',  elec);
+            animCount('cnt-train', train);
+            animCount('cnt-other', other);
+            animCount('ki-total',  total);
+
+            /* Progress bars */
+            const maxV = Math.max(fs, esc, elec, train, other, 1);
+            [['fill-fall',fs],['fill-esc',esc],['fill-elec',elec],['fill-train',train],['fill-other',other]]
+                .forEach(([id, v]) => {
+                    const el = document.getElementById(id);
+                    if (el) el.style.width = Math.round(v / maxV * 100) + '%';
+                });
+
+            /* Highlight highest risk card with glow border */
+            const colorMap = {
+                'card-fall':'rgba(96,165,250,0.4)',  'card-esc':'rgba(52,211,153,0.4)',
+                'card-elec':'rgba(251,191,36,0.4)',  'card-train':'rgba(248,113,113,0.4)',
+                'card-other':'rgba(167,139,250,0.4)'
+            };
+            const vals = { 'card-fall':fs, 'card-esc':esc, 'card-elec':elec, 'card-train':train, 'card-other':other };
+            let topCard = null, topVal = 0;
+            for (const [id, v] of Object.entries(vals)) if (v > topVal) { topVal = v; topCard = id; }
+
+            Object.keys(vals).forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.style.borderColor = id === topCard ? colorMap[id] : '';
+                el.style.boxShadow   = id === topCard ? `0 0 24px ${colorMap[id]}` : '';
+            });
+
+            document.getElementById('ki-sync').innerText =
+                'Synced ' + new Date().toLocaleTimeString('en-IN', { timeZone:'Asia/Kolkata' });
+        })
+        .catch(() => { document.getElementById('ki-sync').innerText = 'Sync failed'; });
+}
+
+window.onload = () => { loadCounts(); setInterval(loadCounts, 10000); };
+</script>
+
+</body>
+</html>

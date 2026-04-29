@@ -1,0 +1,1535 @@
+body {
+    font-family: 'Poppins', 'Inter', Arial, sans-serif;
+
+    background: transparent;   /* 🔥 REMOVE GRADIENT */
+    color: #ffffff;
+    padding: 30px;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* 🔷 Add Record Box (Top Left) */
+.add-record-box {
+    width: 260px;  /* same as dataset box */
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 10px;
+
+    padding: 14px;
+    margin-bottom: 15px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}/* Title */
+.add-record-box h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: #000;
+    font-weight: 700;
+}
+
+/* Inputs */
+.add-record-box input {
+    padding: 6px 8px;
+    font-size: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+/* Input focus */
+.add-record-box input:focus {
+    border-color: #5F6CAF;
+}
+
+/* Button */
+.add-record-box button {
+    padding: 6px;
+    font-size: 12px;
+    background: #5F6CAF;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.add-record-box button:hover {
+    background: #4C6EF5;
+}
+/* 🔷 Move Add Record Button Up */
+.add-record-trigger {
+    width: 260px;
+    margin-bottom: 10px;
+    margin-top: -40px;   /* 🔥 move upward */
+    margin-left: -40px;
+    top:-25px;
+}
+
+/* 🔷 Transparent White Border Button */
+.add-record-btn {
+    width: 100%;
+    padding: 8px 12px;
+
+    background: transparent;           /* fully transparent */
+    border: 2px solid #ffffff;         /* white border */
+    border-radius: 8px;
+
+    color: black;                    /* white text */
+    font-weight: 600;
+    font-size: 13px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.add-record-btn:hover {
+    background: rgba(255,255,255,0.15);  /* soft glow only on hover */
+    transform: translateY(-2px);
+}
+
+:root {
+  /* 🌐 Brand */
+  --primary: #5F6CAF;        /* RailViz main color */
+  --secondary: #4C6EF5;      /* Hover / active */  
+
+  /* 🌤 Backgrounds */
+  --bg-main: #F7F9FC;
+  --bg-gradient: #EEF2FF;
+  --bg-card: #FFFFFF;
+
+  /* 📝 Text */
+  --text-dark: #2D3436;
+  --text-normal: #636E72;
+  --text-muted: #868E96;
+
+  /* 🧩 UI */
+  --border-light: #E6EAF2;
+  --shadow-soft: 0 10px 25px rgba(95, 108, 175, 0.12);
+}
+
+/* 🔷 Site Title Wrapper */
+.site-title {
+    width: 100%;
+    text-align: center;      /* 🔥 ensures center alignment */
+    margin: 20px auto 30px auto;
+}
+
+/* 🔷 Main Title */
+.site-name {
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--primary);   /* or #5F6CAF */
+    letter-spacing: 1.6px;
+    line-height: 1.2;
+}
+
+/* Highlight Viz */
+.viz-highlight {
+    color: var(--primary);  /* keep consistent */
+}
+
+/* 🔷 Tagline */
+.site-tagline {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--text-normal); /* or #636E72 */
+}
+
+/* 📊 Accident Report Counts – Theme Matching */
+
+/* 🎫 Railway-style card decoration */
+.dataset-count-box,
+.ai-box,
+.chart-box,
+.keyword-box {
+    background:transparent;
+    border-left: none;   /* 🚧 safety yellow accent */
+    border-radius: 12px;
+
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14); /* soft depth */
+}
+
+/* Title */
+/* 🚦 Safety-line accent under section titles */
+
+/* ✨ Gentle hover effect (not flashy) */
+.dataset-count-box:hover,
+.ai-box:hover,
+.chart-box:hover {
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+    transition: box-shadow 0.25s ease;
+}
+
+
+/* Common text */
+.dataset-count-box span {
+    color: #636E72;
+    font-weight: 500;
+}
+
+/* Numbers – slightly bolder */
+.dataset-count-box span[id$="Count"] {
+    font-weight: 700;
+    margin-left: 4px;
+}
+/* 🟦 Fall / Stairs */
+/* 📊 Accident Report Counts – Darker, Attractive Colors */
+
+/* Fall / Stairs */
+#fallCount {
+    color: #3B5BDB;
+}
+
+/* Escalator / Crowd */
+#escalatorCount {
+    color: #2F9E44;
+}
+
+/* Electrical */
+#electricalCount {
+    color: #E67700;
+}
+
+/* Train Struck */
+#trainCount {
+    color: #D9480F;
+}
+
+/* Other / Unclassified */
+#otherCount {
+    color: #495057;
+}
+
+.keyword-box {
+  border: none;
+}
+h3, h4 {
+  color: var(--text-dark);
+}
+.ai-title {
+  color: var(--primary);
+}
+
+textarea {
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  color: var(--text-dark);
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+button {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+button:hover {
+  background: var(--secondary);
+}
+
+/* Highlight "Viz" */
+.viz-highlight {
+    color: #5F6CAF;   /* matches your UI theme */
+}
+
+
+.train {
+  animation: moveTrain 20s linear infinite;
+}
+
+@keyframes moveTrain {
+  from { transform: translateX(-100px); }
+  to { transform: translateX(100vw); }
+}
+
+.clock {
+    position: absolute;
+    top: 120px;
+    right: 30px;
+
+    background: transparent;   /* ✅ removed black background */
+    color:#000;
+
+    font-size: 26px;
+    font-weight: bold;
+
+    padding: 10px 18px;
+    border-radius: 8px;
+
+    font-family: "Courier New", monospace;
+    letter-spacing: 2px;
+
+    box-shadow: none;          /* remove shadow */
+    z-index: 6;
+}
+
+
+/* 🔷 TOP DASHBOARD GRID */
+.dashboard {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 20px;
+
+    display: grid;
+    grid-template-columns: 260px 1fr 320px;
+    gap: 22px;
+
+    align-items: flex-start;   /* ✅ FIX */
+}
+.dashboard {
+    margin-bottom: 20px;   /* ⬅ reduce space below top row */
+}
+
+
+/* LEFT */
+.dataset-count-box {
+    /*background: transparent;*/
+    background:rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 14px 16px;
+    border-radius: 10px;
+    color: #2F2F2F;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+
+    width: 260px;          /* ⬅ REDUCED from right side */
+    margin-left: -45px;
+    margin-right: 24px;   /* ✅ GAP between box & AI */
+
+    text-align: left;
+}
+
+/* 🔹 Bold Accident Report Counts title */
+/* ✅ Force Accident Report Counts to be bold */
+.dataset-count-box h3 {
+    margin-bottom: 12px;
+}
+
+.dataset-count-box h3 .text-hover {
+     font-size: 17px;
+    font-weight: 800;      /* strong but professional */
+    color: #2F2F2F;
+}
+
+/* CENTER */
+.ai-box {
+    max-width: 420px;
+    width: 100%;
+    place-self: start center;
+   /* background: transparent; */
+    background: rgba(255, 255, 255, 0.05);   /* subtle glass */
+    border: 1px solid rgba(255, 255, 255, 0.4);  /* ✨ light border */
+    padding: 22px;
+    border-radius: 12px;
+    text-align: center;
+
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+
+    margin-top: 6px;   /* ✅ MICRO ADJUSTMENT */
+}
+.ai-box textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+/* 🧩 Accident title with lottie */
+.accident-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;              /* space between icon & text */
+}
+
+/* 🎞️ Small lottie icon */
+.accident-lottie {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left:-10px;
+}
+
+.accident-lottie lottie-player {
+    width: 100%;
+    height: 100%;
+}
+
+
+
+.textarea {
+     font-size: 14px;
+    font-weight: 700;        /* ⬅ slightly bolder */
+    letter-spacing: 0.5px;
+    color: #2F2F2F;
+    margin-bottom: 12px;
+}
+
+button {
+  background: var(--primary);
+  color:#fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 26px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--secondary);
+}
+.text-hover:hover {
+  color: var(--secondary);
+}
+
+
+.output {
+    margin-top: 15px;
+    background: #fff;
+    padding: 12px;
+    border-radius: 6px;
+    color:#000;
+}
+
+.error {
+    color: red;
+}
+
+/* RIGHT */
+.chart-box {
+    width: 320px;               /* ⬅ LOCK */
+    /*background:transparent; */
+     background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 14px;
+    border-radius: 8px;
+
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+
+
+/* 📊 Chart legend size control */
+.chart-legend {
+    margin-top: 10px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color:#000;
+}
+/* 🔽 BOTTOM */
+
+
+.keywords-title {
+    text-align: center;
+}
+/* 🔽 KEYWORDS CONTAINER */
+/* 🔽 KEYWORDS SECTION */
+.keywords-container {
+    max-width: 1200px;
+    margin: 14px auto 0 auto;
+    padding:10px 10px 10px 40 px;
+    text-align: center;
+}
+
+
+/* 🔽 GRID = FULL-WIDTH EQUAL BOXES */
+.keywords-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);  /* 5 clusters */
+    gap: 18px;                              /* ✅ SPACE BETWEEN BOXES */
+    align-items: stretch;
+    margin-left: 40px;
+}
+
+.keyword-box {
+    width:210px;
+    height:190px;
+    background:transparent;
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 0 0 auto;
+    text-align: center;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.keyword-box:hover {
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+    transform: translateY(-2px);   /* subtle lift (optional but nice) */
+}
+
+/* 🏷️ TITLE */
+.keyword-box h4 {
+    margin-bottom: 14px;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+
+/* 📄 KEYWORDS TEXT */
+.keyword-line {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #333;
+}
+.voice-alert-lottie {
+    width: 18px;
+    height:18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.voice-alert-lottie:hover {
+    transform: scale(1.05);
+    transition: transform 0.2s ease;
+}
+.voice-control-box {
+    transform: translateX(-40px); /* move left slightly */
+    display: flex;
+    align-items: center;
+}
+.voice-label {
+    font-size: 15px;
+    font-weight: 600;
+    margin-left:8px;
+    text-align:left;
+    padding-left: 10px;
+    color:#000;
+}
+
+/* LEFT COLUMN STACK (CRITICAL FIX) */
+.left-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.tree-lottie {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+
+    width: 110px;     /* 🌳 slightly bigger */
+    height: 110px;
+
+    z-index: 5;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.tree-lottie lottie-player {
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ✅ Hide cursor ONLY on dashboard page */
+.dashboard * {
+    cursor: none;
+}
+
+
+.platform {
+    width: 100%;
+    height: 80px;
+    background: transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.track {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.train-container {
+    position: absolute;
+    bottom: 25px;
+    display: flex;
+    align-items: center;
+    animation: moveTrain 10s linear infinite;
+}
+
+.lottie-train {
+    position: absolute;
+    top: -20px;              /* ⬅ MOVE TRAIN UP (KEY FIX) */
+    left: -220px;         /* start outside screen */
+    width: 180px;
+    height: 80px;
+    animation: trainMove 8s linear infinite;
+    z-index: 15;           /* ⬅ above track, below clock */
+}
+
+
+@keyframes trainMove {
+    from {
+        left: -200px;
+    }
+    to {
+        left: 100%;
+    }
+}
+
+.lottie-train lottie-player {
+    width: 100%;
+    height: 100%;
+}
+
+
+
+
+.connector {
+    width: 8px;
+    height: 4px;
+    background: #555;
+    align-self: center;
+    margin: 0 2px;
+    border-radius: 2px;
+}
+.text-hover {
+    display: inline-block;
+    transition: transform 0.2s ease, color 0.2s ease;
+    cursor: pointer;
+}
+
+.text-hover:hover {
+    transform: scale(1.15);
+    color: #0984e3;
+}
+/* ✨ Sparkle Cursor */
+.cursor-sparkle {
+    display: none;        /* ✅ HIDDEN at page load */
+    position: fixed;
+    width: 30px;
+    height: 30px;
+    border: 2px solid gold;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 2147483647;
+}
+
+
+/* ✨ Sparkle emoji inside */
+.cursor-sparkle::after {
+    content: "✨";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 16px;
+    font-weight: bold;
+
+    /* 👇 ADD OUTLINE EFFECT */
+    text-shadow:
+        0 0 3px #000,
+        0 0 6px gold;
+}
+
+
+/* ✨ Pulse animation */
+@keyframes sparklePulse {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    60% {
+        transform: translate(-50%, -50%) scale(1.4);
+        opacity: 0.6;
+    }
+    100% {
+        opacity: 0.3;
+    }
+}
+/* 🤖 AI LOTTIE STYLING */
+.ai-lottie {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 8px auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.15));
+}
+
+.ai-lottie lottie-player {
+    width: 100%;
+    height: 100%;
+}
+
+/* AI TITLE */
+.ai-title {
+    color: #5F6CAF;        /* matches your palette */
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* ===============================
+   🔷 HOME PAGE STYLES
+   =============================== */
+
+.navbar {
+    display: flex;
+    justify-content: center;   /* center logo */
+    padding: 15px 40px;
+    background: #2F3E46;
+    color: white;
+}
+.nav-logo {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.nav-links a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: #FFD166;
+}
+
+.hero-section {
+    text-align: center;
+    padding: 60px 20px 30px 20px;
+}
+
+
+.hero-section h1 {
+    font-size: 52px;
+    color: #3A5A40;
+}
+
+.hero-section p {
+    font-size: 18px;
+    margin-top: 10px;
+    color: #555;
+}
+
+.hero-buttons {
+    margin-top: 30px;
+}
+
+.primary-btn {
+    background: #3A5A40;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-right: 15px;
+}
+
+.secondary-btn {
+    background: #DAD7CD;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #333;
+}
+
+.home-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: 30px auto 40px auto;  /* moved upward */
+}
+
+.option-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+.option-card:hover {
+    transform: translateY(-6px);
+}
+
+.option-card h3 {
+    margin-bottom: 12px;
+}
+
+.option-card a {
+    text-decoration: none;
+    font-weight: 600;
+    color: #3A5A40;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: #2F3E46;
+    color: white;
+}
+/* =====================================
+   ✨ GLOBAL WHITE BORDER FOR ALL CARDS
+   ===================================== */
+
+.dataset-count-box,
+.ai-box,
+.chart-box,
+.keyword-box {
+    border: 2.5px solid #ffffff !important;
+}
+
+/* ===============================
+   🔷 HOME PAGE BACKGROUND LOTTIE
+================================= */
+.home-bg-lottie 
+{ position: fixed;
+    top: -7px;
+    left: 0; 
+    width: 100%;
+    height: 100vh; 
+    z-index: -1; /* behind everything */ 
+    overflow: hidden; 
+} 
+/* 🌑 Dark overlay for better contrast */ 
+
+.home-bg-lottie lottie-player 
+{
+     width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    opacity: 0.35; 
+    transform: scale(1.6); /* subtle & aesthetic */
+ } 
+ /* Ensure content stays above animation */ 
+ .hero-section, 
+ .home-options, 
+ .navbar 
+ { 
+    position: relative; 
+    z-index: 2; 
+}
+body
+{
+    margin: 0;
+    overflow-x: hidden;   /* prevent horizontal scroll only */
+    overflow-y: auto;     /* allow vertical scrolling */
+}
+
+.home-buttons {
+    position: absolute;
+    top: 80px;
+    right: 40px;
+    display: flex;
+    gap: 15px;
+}
+.home-buttons button{
+    padding:10px 20px;
+
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(6px);
+
+    border:2px solid white;
+    border-radius:25px;
+
+    color:white;
+    font-weight:600;
+
+    cursor:pointer;
+    transition:all 0.3s ease;
+}
+
+.home-buttons button:hover{
+    background:#5F6CAF;
+    transform:translateY(-3px) scale(1.05);
+    box-shadow:0 10px 25px rgba(0,0,0,0.35);
+}
+.home-title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 64px;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    background: linear-gradient(90deg, #0f172a, #1e3a8a);
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+.how-section{
+padding:120px 80px;
+
+}
+
+.steps-container{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:30px;
+margin-top:50px;
+}
+
+.step-card{
+background:white;
+padding:30px;
+border-radius:16px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+
+.step-card:hover{
+transform:translateY(-8px);
+box-shadow:0 20px 40px rgba(0,0,0,0.15);
+}
+
+.step-number{
+font-size:28px;
+font-weight:800;
+color:#1e3a8a;
+margin-bottom:10px;
+}
+
+.step-icon{
+font-size:34px;
+margin-bottom:15px;
+}
+
+.step-card h3{
+color:#1f2937;
+margin-bottom:10px;
+}
+
+.step-card p{
+color:#374151;
+font-size:14px;
+line-height:1.6;
+}
+.home-title{
+    animation: titleFloat 4s ease-in-out infinite;
+}
+
+@keyframes titleFloat{
+    0% { transform: translate(-50%, -50%); }
+    50% { transform: translate(-50%, -55%); }
+    100% { transform: translate(-50%, -50%); }
+}
+.home-title.hide-title {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.home-wrapper {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;  /* vertical center */
+    align-items: center;      /* horizontal center */
+    text-align: center;
+    color: white;
+}
+.about-section{
+padding:120px 80px;
+background:transparent;
+color:#1e3a8a;   /* dark blue heading */
+font-weight:600;   /* transparent background */
+}
+
+.about-grid{
+max-width:1200px;
+margin:auto;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:start;
+}
+
+.about-left p,
+.about-right p{
+color:black;
+line-height:1.8;
+font-weight:400;
+margin-bottom:18px;
+}
+
+.about-subtitle{
+color:#1e3a8a;
+margin-bottom:15px;
+}
+
+.tech-stack{
+margin-top:20px;
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.tech-stack span{
+background:#1e3a8a;
+color:white;
+padding:6px 14px;
+border-radius:20px;
+font-size:13px;
+}
+
+/* ===============================
+   🌌 ROBOT BACKGROUND LOTTIE
+   =============================== */
+
+.robot-bg-lottie {
+    position: fixed;
+    inset: 0;              /* full screen */
+    width: 100%;
+    height: 100%;
+    z-index: -10;          /* safely behind */
+    pointer-events: none;
+}
+.arch-page {
+    text-align: center;
+    padding: 50px 20px;
+    color: white;
+}
+
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 30px;
+    text-decoration: none;
+    color:black;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.back-btn:hover {
+    color: #5F6CAF;
+}
+
+.arch-image-container {
+    width: 100%;
+    height:100%;
+    margin: 40px auto;
+}
+
+.arch-image {
+    width: 100%;
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+.robot-bg-lottie lottie-player {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.35;         /* slightly stronger visibility */
+    transform: scale(1.25);
+}
+/* 🔷 Center Architecture Pages Content */
+.arch-page-wrapper {
+    position: relative;
+    z-index: 2;
+
+    height: 100vh;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;   /* vertical center */
+    align-items: center;       /* horizontal center */
+
+    text-align: center;
+    color: white;
+}
+
+/* 🔷 Center Image Container */
+.arch-image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 🔷 Reduce Image Size */
+.arch-image {
+    width: 60%;
+    max-width: 700px;
+    height: auto;
+}
+/* 🔷 Smaller images ONLY for frontend & backend */
+.small-arch {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 75vh;
+}
+
+.small-arch .arch-image {
+    width: 40%;        /* smaller size */
+    max-width: 420px;
+    height: auto;
+}
+
+.arch-image:hover {
+    transform: scale(1.03);
+}
+/* 🔷 Fix Visual Analysis Deck Button Text Color */
+.visual-btn {
+    color: #000000 !important;   /* makes text black */
+    background-color: transparent;
+}
+
+
+/* 🔷 Justify all Home page option text */
+/* 🔷 Center the content box */
+/* 🔷 Proper Alignment for Home Page Content */
+
+/* 🔷 Perfect Justified Text (Clean Block Alignment) */
+.content-area {
+    max-width: 1200px;
+    margin: auto;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    padding: 30px;
+}
+
+.content-area p,
+.content-area li {
+    text-align: justify;
+    text-justify: inter-word;
+}
+/* Improves last line spacing issue */
+.content-area p::after {
+    content: "";
+    display: inline-block;
+    width: 100%;
+}
+/* 🔷 Transparent Button */
+.visual-btn {
+    background: transparent;              /* 🔥 fully transparent */
+    color: #ffffff;                        /* white text */
+    border: 2px solid rgba(255,255,255,0.8);  /* white border */
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.visual-btn:hover {
+    background: rgba(255,255,255,0.15);   /* light glow only on hover */
+    border-color: #ffffff;
+    transform: translateY(-3px);
+}
+
+
+/* 🔷 Center Button Position */
+.visual-deck-trigger {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+/* 🔥 Modal Background Blur */
+
+.visual-modal {
+    display: none;
+    position: fixed;
+    inset:0;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 360px;
+    height: auto;
+    max-width: 90%;
+
+    background: rgba(255, 255, 255, 0.95);  /* soft white */
+    border-radius: 20px;
+
+    padding: 20px;
+    z-index: 9999;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* 🔥 Center Content */
+.visual-content {
+    width: 100%;               /* 🔥 smaller width */
+    max-width: 320px;         /* prevents large scaling */
+    height: auto;
+
+    background: rgba(255,255,255,0.15);
+    padding: 20px;
+
+    border-radius: 16px;
+    text-align: center;
+
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* 🔷 Close Button */
+.visual-modal h2 {
+    color: #4C5C96;   /* matches your RailViz blue */
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.visual-modal img {
+    width: 100%;
+    max-width:250px;
+    border-radius: 15px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 22px;
+    cursor: pointer;
+    color: #555;
+}
+
+.close-btn:hover {
+    color: #000;
+}
+
+
+/* 🔷 Image */
+.visual-image {
+    width: 100%;
+    border-radius: 12px;
+}
+/* 🔥 Add Record Modal Overlay */
+.add-record-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(6px);
+    z-index: 9999;
+
+    justify-content: center;
+    align-items: center;
+}
+
+/* 🔷 Add Record Box */
+.add-record-content {
+    width: 380px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 18px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+}
+
+/* Heading */
+.add-record-content h2 {
+    text-align: center;
+    color: #4C5C96;
+}
+
+/* Inputs */
+.add-record-content input {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+/* Button */
+.add-record-content button {
+    background: #5F6CAF;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.add-record-content button:hover {
+    background: #4C6EF5;
+}
+.home-wrapper{
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+.architecture-section{
+padding:120px 80px;
+background:transparent;
+}
+
+.architecture-grid{
+max-width:1100px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+margin-bottom:50px;
+}
+
+.arch-card{
+background:white;
+padding:25px;
+border-radius:12px;
+cursor:pointer;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+transition:0.3s;
+text-decoration: none;
+}
+
+.arch-card:hover{
+transform:translateY(-5px);
+box-shadow:0 15px 35px rgba(0,0,0,0.15);
+}
+
+.arch-card h3{
+color:#1e3a8a;
+margin-bottom:10px;
+}
+
+.arch-card p{
+color:#2563eb;
+font-size:14px;
+}
+
+.arch-display{
+text-align:center;
+}
+
+.arch-image-box img{
+max-width:100%;
+border-radius:10px;
+box-shadow:0 10px 35px rgba(0,0,0,0.2);
+}
+/* ===============================
+   TOP NAVIGATION BAR
+================================= */
+
+.top-navbar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 18px 10px;
+
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(8px);
+
+    z-index: 1000;
+}
+
+/* LOGO */
+
+.logo{
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* NAVIGATION LINKS */
+
+.nav-links{
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a{
+    color: #ddd;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 1px;
+
+    transition: 0.3s;
+}
+
+.nav-links a:hover{
+    color: #5F6CAF;
+}
+
+/* DASHBOARD BUTTON */
+
+.nav-right .primary-btn{
+    padding: 10px 16px;
+
+    background: #5F6CAF;
+
+    border-radius: 8px;
+
+    color: white;
+    text-decoration: none;
+
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.nav-right .primary-btn:hover{
+    background: #4C6EF5;
+}
+
+/* SMOOTH PAGE SCROLL */
+
+html{
+    scroll-behavior: smooth;
+}
+.features-section{
+padding:120px 80px;
+max-width:1200px;
+margin:auto;
+  /* same background as How It Works */
+
+}
+
+.section-title{
+text-align:center;
+font-size:30px;
+margin-bottom:50px;
+color:#1e3a8a;
+}
+
+.features-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:30px;
+}
+
+.feature-card{
+background:#ffff;
+padding:30px;
+border-radius:14px;
+transition:0.3s;
+color:black;
+}
+
+.feature-card:hover{
+transform:translateY(-6px);
+box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+.team-section{
+padding:120px 80px;
+background:transparent;
+}
+
+.team-grid{
+max-width:1100px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:30px;
+}
+
+.team-card{
+padding:30px;
+border-radius:14px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(8px);
+text-align:center;
+transition:0.3s;
+}
+
+.team-card:hover{
+transform:translateY(-6px);
+box-shadow:0 15px 35px rgba(0,0,0,0.25);
+}
+
+.team-photo{
+width:90px;
+height:90px;
+border-radius:50%;
+object-fit:cover;
+margin-bottom:12px;
+border:3px solid #1e3a8a;
+}
+
+.team-card h3{
+color:#1e3a8a;
+margin-bottom:6px;
+}
+
+.team-id{
+color:#2563eb;
+font-size:14px;
+margin-bottom:4px;
+}
+
+.team-role{
+color:#1f2937;
+font-size:14px;
+margin-bottom:6px;
+}
+
+.team-tools{
+color:#2563eb;
+font-size:13px;
+}
+.team-lead{
+position:relative;
+overflow:hidden;
+transform:scale(1.07);
+background:rgba(255,255,255,0.12);
+}
+
+/* Shine animation */
+.team-lead::before{
+content:"";
+position:absolute;
+top:0;
+left:-120%;
+width:60%;
+height:100%;
+background:linear-gradient(
+120deg,
+transparent,
+rgba(255,255,255,0.45),
+transparent
+);
+transform:skewX(-25deg);
+animation:shineMove 4s infinite;
+}
+
+@keyframes shineMove{
+
+0%{
+left:-120%;
+}
+
+100%{
+left:140%;
+}
+
+}

@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Railway Accident AI Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    
+    <style>
+        body {
+            cursor: none;
+        }
+        .train-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            font-size: 24px;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+</head>
+<style>
+body { cursor: none !important; }
+.train-cursor{
+  position: fixed;
+  pointer-events: none;
+  font-size: 28px;
+  z-index: 999999;
+  font-family: "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;
+  transform: translate(-50%,-50%);
+}
+</style>
+<script>
+const sparkle = document.querySelector(".cursor-sparkle");
+
+document.addEventListener("mousemove", (e) => {
+    sparkle.style.left = e.clientX + "px";
+    sparkle.style.top = e.clientY + "px";
+});
+</script>
+<div class="cursor-sparkle"></div>
+<body>
+    <!-- 🌌 Robot Background Lottie -->
+<div class="robot-bg-lottie">
+    <lottie-player
+        src="{{ url_for('static', filename='lottie/robot-background.json') }}"
+        background="transparent"
+        speed="1"
+        loop
+        autoplay>
+    </lottie-player>
+</div>
+
+<div class="cursor-sparkle"></div>
+
+<!-- 🚉 Railway Platform Animation -->
+<div class="platform">
+    <div class="track"></div>
+
+    <div class="lottie-train">
+        <lottie-player
+            src="{{ url_for('static', filename='lottie/train.json') }}"
+            background="transparent"
+            speed="1.5"
+            loop
+            autoplay>
+        </lottie-player>
+    </div>
+</div>
+<div class="tree-lottie tree-1">
+    <lottie-player
+        src="{{ url_for('static', filename='lottie/tree.json') }}"
+        background="transparent"
+        speed="1"
+        loop
+        autoplay>
+    </lottie-player>
+</div>
+
+<!-- ⏱️ Clock (TEXT ONLY HOVER) -->
+<div id="clock" class="clock">
+    <span id="clockText" class="text-hover"></span>
+</div>
+<!-- 🔷 WEBSITE TITLE -->
+<div class="site-title">
+    <div class="site-name">
+        Rail<span class="viz-highlight">Viz</span>
+    </div>
+    <div class="site-tagline">
+        Visual Insights into Railway Accident Reports
+    </div>
+</div>
+
+<div class="dashboard">
+<div class="left-column">
+    <div class="add-record-trigger">
+    <button onclick="openAddRecord()" class="add-record-btn">
+        + Add Record
+    </button>
+</div>
+    <div class="dataset-count-box">
+    <h3 class="accident-title">
+    <span class="accident-lottie">
+        <lottie-player
+            src="{{ url_for('static', filename='lottie/accident.json') }}"
+            background="transparent"
+            speed="1"
+            loop
+            autoplay>
+        </lottie-player>
+    </span>
+    <span class="text-hover">Accident Report Counts</span>
+    </h3>
+
+        <span class="text-hover">Fall / Stairs Accident</span> :
+        <span id="fallCount" class="text-hover">0</span><br>
+
+        <span class="text-hover">Escalator / Crowd Accident</span> :
+        <span id="escalatorCount" class="text-hover">0</span><br>
+
+        <span class="text-hover">Electrical Accident</span> :
+        <span id="electricalCount" class="text-hover">0</span><br>
+
+        <span class="text-hover">Train Struck Accident</span> :
+        <span id="trainCount" class="text-hover">0</span><br>
+
+        <span class="text-hover">Other / Unclassified</span> :
+        <span id="otherCount" class="text-hover">0</span>
+    </div>
+    <div class="voice-control-box" id="voiceAlertBtn">
+            <lottie-player
+                src="{{ url_for('static', filename='lottie/alert.json') }}"
+                background="transparent"
+                speed="1"
+                loop
+                autoplay>
+            </lottie-player>
+            <div class="voice-label">Tap to announce alert</div>
+        </div>
+        <!-- 🔷 Visual Analysis Deck Button -->
+<div class="visual-deck-trigger">
+    <button onclick="openVisualDeck()" class="visual-btn">
+         Visual Analysis Deck
+    </button>
+</div>
+
+</div>
+    <!-- 🎯 CENTER: AI -->
+    <div class="ai-box">
+<!-- 🤖 AI LOTTIE (REPLACES ROBOT EMOJI) -->
+<div class="ai-lottie">
+    <lottie-player
+        src="{{ url_for('static', filename='lottie/ai-bot.json') }}"
+        background="transparent"
+        speed="1"
+        loop
+        autoplay>
+    </lottie-player>
+</div>
+
+<h2 class="ai-title">
+    <span class="text-hover">Railway Accident AI</span>
+</h2>
+
+        <textarea id="text" rows="4"
+            placeholder="Example: a woman fallen from an escalator"></textarea>
+        <br>
+        <button onclick="send()">
+    <span class="text-hover">Predict Accident Cluster</span>
+</button>
+
+        <div id="output" class="output"></div>
+    </div>
+
+    <!-- ➡ RIGHT: BAR CHART -->
+   <!-- ➡ RIGHT: BAR CHART -->
+<div class="chart-box">
+<h3 class="accident-title">
+    <span class="accident-lottie">
+        <lottie-player
+            src="{{ url_for('static', filename='lottie/distribution.json') }}"
+            background="transparent"
+            speed="1"
+            loop
+            autoplay>
+        </lottie-player>
+    </span>
+    <span class="text-hover">Accident Distribution</span>
+</h3>
+
+    <!-- REQUIRED FOR GRAPH -->
+    <canvas id="accidentChart"></canvas>
+
+    <div class="chart-legend">
+        <span class="text-hover">A – Fall / Stairs Accident</span><br>
+        <span class="text-hover">B – Escalator / Crowd Accident</span><br>
+        <span class="text-hover">C – Electrical Accident</span><br>
+        <span class="text-hover">D – Train Struck Accident</span><br>
+        <span class="text-hover">E – Other / Unclassified Accident</span>
+    </div>
+</div>
+</div> <!-- ✅ closes .dashboard -->
+
+<!-- 🔽 KEYWORDS -->
+<div class="keywords-container">
+    <h3 class="keywords-title">
+        <span class="text-hover">Key Incident Indicators</span>
+    </h3>
+
+    <div class="keywords-grid">
+
+      <div class="keyword-box">
+    <h4><span class="text-hover">Fall / Stairs Accident</span></h4>
+    <p class="keyword-line">
+        slip, slipped, fall, fell, fallen,
+        stairs, steps, staircase,
+        footbridge, overbridge, underpass,
+        wet floor, lost balance
+    </p>
+</div>
+
+
+        <div class="keyword-box">
+            <h4><span class="text-hover">Escalator / Crowd Accident</span></h4>
+            <p class="keyword-line">
+                escalator, crowd, overcrowded, rush, peak hours, stampede, pushed, trampled
+            </p>
+        </div>
+
+        <div class="keyword-box">
+            <h4><span class="text-hover">Electrical Accident</span></h4>
+            <p class="keyword-line">
+                electric, shock, electrocution, live wire, overhead wire, current
+            </p>
+        </div>
+
+        <div class="keyword-box">
+            <h4><span class="text-hover">Train Struck Accident</span></h4>
+            <p class="keyword-line">
+                train, hit, struck, collision, run over, tracks
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+let chart;
+function addRecord() {
+    const description = document.getElementById("newDescription").value;
+    const day = document.getElementById("newDay").value;
+    const time = document.getElementById("newTime").value;
+    const age = document.getElementById("newAge").value;
+    const environment = document.getElementById("newEnvironment").value;
+
+    fetch("/add-record", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            description,
+            day,
+            time,
+            age,
+            environment
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message);
+        loadDatasetCounts();
+    });
+}
+function loadDatasetCounts() {
+    fetch("/dataset-counts")
+        .then(response => response.json())
+        .then(data => {
+
+            /* 🔢 LEFT-SIDE COUNTS */
+            const fallSlip = data["Fall / Slip Accident"] ?? 0;
+            const stairs = data["Stairs Accident"] ?? 0;
+
+            // ✅ Combined Fall + Stairs
+            const fallStairsTotal = fallSlip + stairs;
+
+            document.getElementById("fallCount").innerText = fallStairsTotal;
+            document.getElementById("escalatorCount").innerText =
+                data["Escalator / Crowd Accident"] ?? 0;
+            document.getElementById("electricalCount").innerText =
+                data["Electrical Accident"] ?? 0;
+            document.getElementById("trainCount").innerText =
+                data["Train Struck Accident"] ?? 0;
+            document.getElementById("otherCount").innerText =
+                data["Other / Unclassified Accident"] ?? 0;
+
+            /* 📊 BAR CHART (A–E ONLY, CLEAN) */
+            const labels = ["A", "B", "C", "D", "E"];
+            const values = [
+                fallStairsTotal,                                // A
+                data["Escalator / Crowd Accident"] ?? 0,        // B
+                data["Electrical Accident"] ?? 0,               // C
+                data["Train Struck Accident"] ?? 0,             // D
+                data["Other / Unclassified Accident"] ?? 0      // E
+            ];
+
+            if (chart) chart.destroy();
+
+            chart = new Chart(
+                document.getElementById("accidentChart"),
+                {
+                    type: "bar",
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            data: values,
+                            backgroundColor: [
+                                "#74b9ff",  // A – Fall/Stairs
+                                "#55efc4",  // B – Escalator/Crowd
+                                "#fab1a0",  // C – Electrical
+                                "#ff7675",  // D – Train
+                                "#dfe6e9"   // E – Other
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        scales: {
+                            y: { beginAtZero: true }
+                        }
+                    }
+                }
+            );
+        })
+        .catch(error => {
+            console.error("Error loading dataset counts:", error);
+        });
+}
+
+window.onload = loadDatasetCounts;
+</script>
+
+<script>
+// 🔮 AI Prediction
+function send() {
+    let text = document.getElementById("text").value;
+
+    fetch("/predict", {
+        method: "POST",
+        headers: {"Content-Type": "application/x-www-form-urlencoded"},
+        body: "text=" + encodeURIComponent(text)
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.error) {
+            document.getElementById("output").innerHTML =
+                "<span class='text-hover error'>" + data.error + "</span>";
+            return;
+        }
+        document.getElementById("output").innerHTML =
+            "<span class='text-hover'><b>Cluster:</b> " + data.cluster + "</span><br>" +
+            "<span class='text-hover'><b>Confidence:</b> " + data.confidence + "%</span>";
+    });
+}
+
+// ⏱️ Clock
+function updateClock() {
+    const now = new Date().toLocaleString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+    });
+
+    document.getElementById("clock").innerText = now; // ✅ NO IST
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const sparkle = document.querySelector(".cursor-sparkle");
+
+    if (!sparkle) {
+        console.error("Sparkle element not found!");
+        return;
+    }
+
+    document.addEventListener("mousemove", (e) => {
+        sparkle.style.left = e.clientX + "px";
+        sparkle.style.top = e.clientY + "px";
+    });
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const sparkle = document.querySelector(".cursor-sparkle");
+
+    document.addEventListener("mousemove", (e) => {
+        sparkle.style.display = "block";   // 👈 show only after mouse moves
+        sparkle.style.left = e.clientX + "px";
+        sparkle.style.top = e.clientY + "px";
+    });
+});
+</script>
+<script>
+/* ===============================
+   🔊 DATASET-ALIGNED VOICE ALERT
+   Cluster-wise, professional staff alerts
+   Uses SAME grouping logic as UI
+   =============================== */
+
+let lastAnnouncedCluster = null;
+
+/* 🔊 Voice function */
+function announce(message) {
+    if (!("speechSynthesis" in window)) return;
+
+    const utterance = new SpeechSynthesisUtterance(message);
+    utterance.rate = 0.9;   // calm & professional
+    utterance.pitch = 1;
+    utterance.volume = 1;
+
+    speechSynthesis.cancel();
+    speechSynthesis.speak(utterance);
+}
+
+/* 📊 Fetch dataset counts & announce highest cluster */
+function loadDatasetCountsWithVoice() {
+    fetch("/dataset-counts")
+        .then(response => response.json())
+        .then(data => {
+
+            /* 🔗 SAME GROUPING AS UI */
+            const fallSlip = data["Fall / Slip Accident"] ?? 0;
+            const stairs = data["Stairs Accident"] ?? 0;
+
+            const groupedCounts = {
+                "Fall / Stairs Accident": fallSlip + stairs,
+                "Escalator / Crowd Accident": data["Escalator / Crowd Accident"] ?? 0,
+                "Electrical Accident": data["Electrical Accident"] ?? 0,
+                "Train Struck Accident": data["Train Struck Accident"] ?? 0,
+                "Other / Unclassified Accident": data["Other / Unclassified Accident"] ?? 0
+            };
+
+            /* 🔎 Identify highest cluster */
+            let highestCluster = null;
+            let highestCount = 0;
+
+            for (const [cluster, count] of Object.entries(groupedCounts)) {
+                if (count > highestCount) {
+                    highestCount = count;
+                    highestCluster = cluster;
+                }
+            }
+
+            /* 🎙️ Professional cluster-wise messages */
+            const voiceMessages = {
+                "Fall / Stairs Accident":
+                    "Attention station staff. A high number of fall and stair related incidents has been detected. Please ensure immediate monitoring and assistance in the affected areas.",
+
+                "Escalator / Crowd Accident":
+                    "Attention electrical and operations team. Elevated escalator and crowd related incidents have been identified. Please inspect escalator functionality and manage crowd flow promptly.",
+
+                "Electrical Accident":
+                    "Attention electrical maintenance team. Increased electrical related incidents have been reported. Immediate inspection and safety verification are required.",
+
+                "Train Struck Accident":
+                    "Attention platform safety and operations staff. A high number of train struck incidents has been detected. Please enhance platform surveillance and enforce safety protocols.",
+
+                "Other / Unclassified Accident":
+                    "Attention safety supervision team. A rise in unclassified accident incidents has been observed. Further investigation and monitoring are advised."
+            };
+
+            /* 🔊 Speak ONLY if highest cluster changed */
+            if (
+                highestCluster &&
+                highestCluster !== lastAnnouncedCluster &&
+                voiceMessages[highestCluster]
+            ) {
+                announce(voiceMessages[highestCluster]);
+                lastAnnouncedCluster = highestCluster;
+            }
+        })
+        .catch(err => console.error("Voice alert error:", err));
+}
+</script>
+<script>
+/* ===============================
+   🔊 LOTTIE CLICK → DATASET VOICE ALERT
+   =============================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const voiceBtn = document.getElementById("voiceAlertBtn");
+
+    if (!voiceBtn) {
+        console.error("❌ voiceAlertBtn not found");
+        return;
+    }
+
+    voiceBtn.addEventListener("click", () => {
+
+        if (!("speechSynthesis" in window)) {
+            alert("Speech synthesis not supported in this browser");
+            return;
+        }
+
+        fetch("/dataset-counts")
+            .then(res => res.json())
+            .then(data => {
+
+                // SAME grouping as UI
+                const fallSlip = data["Fall / Slip Accident"] ?? 0;
+                const stairs = data["Stairs Accident"] ?? 0;
+
+                const groupedCounts = {
+                    "Fall / Stairs Accident": fallSlip + stairs,
+                    "Escalator / Crowd Accident": data["Escalator / Crowd Accident"] ?? 0,
+                    "Electrical Accident": data["Electrical Accident"] ?? 0,
+                    "Train Struck Accident": data["Train Struck Accident"] ?? 0,
+                    "Other / Unclassified Accident": data["Other / Unclassified Accident"] ?? 0
+                };
+
+                let highestCluster = null;
+                let highestCount = 0;
+
+                for (const [cluster, count] of Object.entries(groupedCounts)) {
+                    if (count > highestCount) {
+                        highestCount = count;
+                        highestCluster = cluster;
+                    }
+                }
+
+                const messages = {
+                    "Fall / Stairs Accident":
+                        "Attention station staff. A high number of fall and stair related incidents has been detected. Please ensure immediate monitoring and assistance.",
+
+                    "Escalator / Crowd Accident":
+                        "Attention electrical and operations team. Elevated escalator and crowd related incidents detected. Please inspect escalator systems and manage crowd flow.",
+
+                    "Electrical Accident":
+                        "Attention electrical maintenance team. Increased electrical incidents detected. Immediate inspection is required.",
+
+                    "Train Struck Accident":
+                        "Attention platform safety staff. High number of train struck incidents detected. Strengthen platform safety measures.",
+
+                    "Other / Unclassified Accident":
+                        "Attention safety supervision team. Increased unclassified accident incidents detected. Further investigation advised."
+                };
+
+                if (!highestCluster || !messages[highestCluster]) {
+                    alert("No dominant accident cluster found.");
+                    return;
+                }
+
+                const utterance = new SpeechSynthesisUtterance(
+                    messages[highestCluster]
+                );
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+
+                speechSynthesis.cancel();
+                speechSynthesis.speak(utterance);
+
+            })
+            .catch(err => console.error("Voice alert error:", err));
+    });
+});
+</script>
+<!-- 🔥 Visual Deck Modal -->
+<div id="visualDeckModal" class="visual-modal">
+
+    <div class="visual-content">
+        <span class="close-btn" onclick="closeVisualDeck()">✖</span>
+
+        <h2>Visual Analysis Deck</h2>
+
+        <img src="/generate-visual-deck" 
+             alt="Visual Deck"
+             class="visual-image">
+    </div>
+
+</div>
+<script>
+function openVisualDeck() {
+    const img = document.querySelector(".visual-image");
+    img.src = "/generate-visual-deck?" + new Date().getTime();
+    document.getElementById("visualDeckModal").style.display = "flex";
+}
+
+function closeVisualDeck() {
+    document.getElementById("visualDeckModal").style.display = "none";
+}
+function openAddRecord() {
+    document.getElementById("addRecordModal").style.display = "flex";
+}
+
+function closeAddRecord() {
+    document.getElementById("addRecordModal").style.display = "none";
+}
+</script>
+
+<!-- 🔥 Add Record Modal -->
+<div id="addRecordModal" class="add-record-modal">
+
+    <div class="add-record-content">
+
+        <span class="close-btn" onclick="closeAddRecord()">✖</span>
+
+        <h2>Add New Accident Record</h2>
+
+        <input type="text" id="newDescription" placeholder="Hazardous Event Description">
+
+        <input type="text" id="newDay" placeholder="Day of Week">
+
+        <input type="text" id="newTime" placeholder="Time of Day">
+
+<input 
+    type="text"
+    id="newAge"
+    placeholder="Age (e.g., 10, 10-20, Over 10 years)"
+>
+        <input type="text" id="newEnvironment" placeholder="Physical Environment">
+
+        <button onclick="addRecord()">Submit Record</button>
+
+    </div>
+
+</div>
+</body>
+</html>

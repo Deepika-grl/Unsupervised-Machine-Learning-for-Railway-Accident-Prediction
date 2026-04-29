@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RailViz - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+</head>
+
+<body>
+<nav class="top-navbar">
+
+    <div class="logo">
+        RAIL<span class="viz-highlight">VIZ</span>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="#features">Features</a>
+
+        <a href="#how-it-works">How It Works</a>
+
+        <a href="#about">About</a>
+
+        <a href="#architecture">Architecture</a>
+
+        <a href="#team">Team</a>
+
+    </div>
+
+    <div class="nav-right">
+
+        <a href="/dashboard" class="primary-btn" target="_blank">
+            Open Dashboard →
+        </a>
+
+    </div>
+
+</nav>
+<!-- 🔷 Background Lottie -->
+<div class="home-bg-lottie">
+    <lottie-player
+        src="{{ url_for('static', filename='lottie/background.json') }}"
+        background="transparent"
+        speed="1"
+        loop
+        autoplay>
+    </lottie-player>
+</div>
+
+<!-- 🔷 Main Home Section -->
+<div class="home-wrapper">
+
+    <!-- 🔷 TOP BAR -->
+    <div class="home-topbar">
+
+        <!-- CENTER TITLE -->
+        <div class="home-title">
+            Rail<span class="viz-highlight">Viz</span>
+        </div>
+    </div>
+
+    <!-- CONTENT AREA -->
+
+
+</div>
+
+
+<script>
+function openDashboard() {
+    window.open("/dashboard", "_blank");
+}
+</script>
+<section id="features" class="features-section">
+
+<h2 class="section-title">Platform Features</h2>
+
+<div class="features-grid">
+
+<div class="feature-card">
+<h3>🤖 AI Prediction Engine</h3>
+<p>
+The AI prediction engine uses an LDA-based unsupervised learning model to
+analyze accident descriptions and classify them into accident clusters
+such as electrical incidents, crowd accidents, and train-related hazards.
+This helps railway safety teams quickly understand incident patterns.
+</p>
+</div>
+
+<div class="feature-card">
+<h3>📡 Real-time Monitoring</h3>
+<p>
+The system continuously monitors accident data and updates cluster counts
+and visual indicators in real time. This enables safety analysts to detect
+high-risk trends immediately and respond quickly to emerging incidents.
+</p>
+</div>
+
+<div class="feature-card">
+<h3>🔊 Voice Alert System</h3>
+<p>
+An automated voice announcement system generates safety alerts for
+station staff based on detected accident clusters. It helps improve
+communication during emergencies and supports faster safety response.
+</p>
+</div>
+
+<div class="feature-card">
+<h3>⬡ Visual Analysis Deck</h3>
+<p>
+The visual analysis deck generates word-cloud based insights from accident
+descriptions, highlighting the most common hazard terms and helping
+analysts understand the main causes of railway safety incidents.
+</p>
+</div>
+
+<div class="feature-card">
+<h3>➕ Live Record Entry</h3>
+<p>
+The system allows users to add new accident reports directly into the
+dataset. Newly submitted records are instantly processed by the AI model
+and reflected in monitoring charts and cluster counts.
+</p>
+</div>
+
+<div class="feature-card">
+<h3>⚑ Key Incident Indicators</h3>
+<p>
+Key incident indicators display summarized accident statistics such as
+cluster frequency, hazard keywords, and severity trends, helping railway
+safety teams monitor operational risk levels effectively.
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<section id="how-it-works" class="how-section">
+
+<h2 class="section-title">How It Works</h2>
+
+<div class="steps-container">
+
+<div class="step-card">
+<div class="step-number">01</div>
+<div class="step-icon">📂</div>
+
+<h3>Data Ingestion</h3>
+
+<p>
+1,000+ incident reports loaded from a structured CSV dataset covering 
+event descriptions, day, time of day, age band, and physical environment.
+</p>
+</div>
+
+
+<div class="step-card">
+<div class="step-number">02</div>
+<div class="step-icon">🧠</div>
+
+<h3>LDA Clustering</h3>
+
+<p>
+A trained Latent Dirichlet Allocation model groups incidents into 
+5 accident types using probabilistic topic distribution across hazard text.
+</p>
+</div>
+
+
+<div class="step-card">
+<div class="step-number">03</div>
+<div class="step-icon">⚡</div>
+
+<h3>Live Classification</h3>
+
+<p>
+New incident text is preprocessed, vectorised via the trained dictionary,
+and matched to the closest topic cluster returning a label and confidence
+score in milliseconds.
+</p>
+</div>
+
+
+<div class="step-card">
+<div class="step-number">04</div>
+<div class="step-icon">📊</div>
+
+<h3>Dashboard & Alerts</h3>
+
+<p>
+Results feed into the live operations dashboard where charts animate,
+risk bars update, and voice alerts broadcast tailored safety messages
+to station staff.
+</p>
+</div>
+
+</div>
+</section>
+<section id="about" class="about-section">
+
+<h2 class="section-title">About RailViz</h2>
+
+<div class="about-grid">
+
+<div class="about-left">
+
+<p>
+RailViz is an intelligent railway accident analytics system designed to analyse incident reports,
+identify high-risk clusters, and deliver real-time visual insights for railway safety operations
+and decision-making.
+</p>
+
+<p>
+The platform bridges machine learning with operational safety tooling — providing station staff
+with live monitoring, AI prediction, and automated alert broadcasting in a single cohesive interface.
+</p>
+
+<div class="tech-stack">
+<span>Flask</span>
+<span>Python</span>
+<span>LDA Model</span>
+<span>Chart.js</span>
+<span>Lottie</span>
+<span>Web Speech API</span>
+<span>Pandas</span>
+<span>WordCloud</span>
+</div>
+
+</div>
+
+
+<div class="about-right">
+
+<h3 class="about-subtitle">What Makes It Real-time?</h3>
+
+<p>
+Every dashboard panel polls the Flask backend every 10 seconds. New records added via the form
+immediately update the CSV dataset, recalculate cluster counts, redraw charts, and repaint the
+risk bars — no page reload required.
+</p>
+
+<p>
+The AI engine returns predictions in under a second using an in-memory LDA model, with context
+data joined live from the dataset on every request.
+</p>
+
+</div>
+
+</div>
+</section>
+<section id="architecture" class="architecture-section">
+
+<h2 class="section-title">System Architecture</h2>
+
+<div class="architecture-grid">
+
+<a href="{{ url_for('static', filename='images/architecture.png') }}" target="_blank" class="arch-card">
+<h3>🏗️ Overall Architecture</h3>
+<p>End-to-end system design</p>
+</a>
+
+<a href="{{ url_for('static', filename='images/frontend-flow.png') }}" target="_blank" class="arch-card">
+<h3>🖥️ Frontend Flow</h3>
+<p>HTML · CSS · JS structure</p>
+</a>
+
+<a href="{{ url_for('static', filename='images/backend-flow.png') }}" target="_blank" class="arch-card">
+<h3>⚙️ Backend Flow</h3>
+<p>Flask routes and API design</p>
+</a>
+
+<a href="{{ url_for('static', filename='images/dataflow.png') }}" target="_blank" class="arch-card">
+<h3>🔄 Data Flow</h3>
+<p>CSV → model → response</p>
+</a>
+
+</div>
+
+</section>
+
+</section>
+<section id="team" class="team-section">
+
+<h2 class="section-title">Project Team</h2>
+
+<div class="team-grid">
+
+<div class="team-card team-lead">
+
+<img src="{{ url_for('static', filename='images/team/deepika.jpg') }}" class="team-photo">
+
+<h3>G.R.L. Deepika</h3>
+<p class="team-id">22A31A1209</p>
+
+<p class="team-role">Team Leader </p>
+<p class="team-role">• Backend Developer</p>
+
+<p class="team-tools">Tools: Python, Flask, LDA Model</p>
+
+</div>
+
+
+<div class="team-card">
+
+<img src="{{ url_for('static', filename='images/team/bhavya.jpg') }}" class="team-photo">
+
+<h3>Y. Bhavya</h3>
+<p class="team-id">22A31A1234</p>
+
+<p class="team-role">Frontend Developer</p>
+
+<p class="team-tools">Tools: HTML, CSS, JavaScript</p>
+
+</div>
+
+
+<div class="team-card">
+
+<img src="{{ url_for('static', filename='images/team/sanjay.jpg') }}" class="team-photo">
+
+<h3>Y. Sanjay Kumar</h3>
+<p class="team-id">23A35A1206</p>
+
+<p class="team-role">Python Developer</p>
+
+<p class="team-tools">Tools: Python, Pandas</p>
+
+</div>
+
+
+<div class="team-card">
+
+<img src="{{ url_for('static', filename='images/team/kiran.jpg') }}" class="team-photo">
+
+<h3>P. Uma Sai Kiran</h3>
+<p class="team-id">22A31A1255</p>
+
+<p class="team-role">Database Developer</p>
+
+<p class="team-tools">Tools: CSV Dataset, Data Processing</p>
+
+</div>
+
+</div>
+
+</section>
+<script>
+
+function showArch(type){
+
+let img="";
+
+if(type==="architecture"){
+img="/static/images/architecture.png";
+}
+
+if(type==="frontend"){
+img="/static/images/frontend-flow.png";
+}
+
+if(type==="backend"){
+img="/static/images/backend-flow.png";
+}
+
+if(type==="dataflow"){
+img="/static/images/dataflow.png";
+}
+
+document.getElementById("archDisplay").innerHTML = `
+<div class="arch-image-box">
+<img src="${img}" alt="Architecture Diagram">
+</div>
+`;
+
+}
+
+</script>
+</body>
+
+</html>

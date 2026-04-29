@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Flow</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+</head>
+<body>
+<!-- 🔷 Background Lottie -->
+<div class="home-bg-lottie">
+    <lottie-player
+        src="{{ url_for('static', filename='lottie/background.json') }}"
+        background="transparent"
+        speed="1"
+        loop
+        autoplay>
+    </lottie-player>
+</div>
+
+<div class="arch-page">
+
+    <a href="/" class="back-btn" onclick="window.close()">← Back</a>
+
+    <h2>Data Flow Diagram</h2>
+
+    <div class="arch-image-container">
+        <img src="{{ url_for('static', filename='images/dataflow.png') }}"
+             class="arch-image">
+    </div>
+
+</div>
+
+</body>
+</html>
